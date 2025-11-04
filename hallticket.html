@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+            gap:20px;
+            justify-content: center;
+            align-items: center;
+        }
+        button:hover{
+            background-color: greenyellow;
+        }
+        h2{
+            font-family: 'Times New Roman', Times, serif;
+        }
+        div{
+            display: flex;
+            gap:10px;
+        }
+        input{
+            width:10vw;
+
+        }
+        table,tr,th,td{
+            border: 2px solid black;
+            border-collapse: collapse;
+            text-align: center;
+
+        }
+        th{
+            background-color: rgb(20, 183, 220);
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Student Grades</h2>
+    <div>
+    <label>Hall Ticket</label>
+    <input type="number" placeholder="Enter hallticket number" id="hallticket">
+    </div>
+    <button onclick="result()">Get Result</button>
+    <table>
+        <tr>
+        <th>Student name</th>
+        <th>age</th>
+        <th>Maths</th>
+        <th>Physics</th>
+        <th>Chemistry</th>
+        <th>Total</th>
+        <th>Average</th>
+        <th>Grade</th>
+        <th>Pass/Fail</th>
+       </tr>
+       <tbody id="studenttable"></tbody>
+       
+    </table>
+    <script>
+        let studentdata=[{name:"Bhargavi",hallticket:12341,age:22,Maths:80,phy:90,che:80,total:250,avg:83.6,grade:"B",passorfail:"Pass"},
+  {name:"Chandana",hallticket:12342,age:23,Maths:85,phy:90,che:82,total:257,avg:85.6,grade:"B",passorfail:"Pass"},
+  {name:"Navaz",hallticket:12343,age:22,Maths:90,phy:90,che:90,total:270,avg:90,grade:"A",passorfail:"Pass"},
+  {name:"Abhilash",hallticket:12344,age:23,Maths:70,phy:60,che:65,total:195,avg:65,grade:"C",passorfail:"Pass"},
+  {name:"Pravalika",hallticket:12345,age:24,Maths:80,phy:90,che:80,total:250,avg:83.6,grade:"B",passorfail:"Pass"},
+  {name:"Divya",hallticket:12346,age:22,Maths:60,phy:70,che:50,total:180,avg:60,grade:"C",passorfail:"Pass"},
+  {name:"Jhansi",hallticket:12347,age:23,Maths:50,phy:46,che:60,total:156,avg:52,grade:"D",passorfail:"Pass"},
+  {name:"Raghu",hallticket:12348,age:22,Maths:40,phy:38,che:30,total:108,avg:36,grade:"F",passorfail:"Fail"},
+  {name:"Uma",hallticket:12349,age:23,Maths:70,phy:60,che:65,total:195,avg:65,grade:"C",passorfail:"Pass"}
+  ]
+
+   function result(){
+       const studentinput=parseInt(document.getElementById("hallticket").value.trim())
+       const found=studentdata.find(function (ticket){
+              return ticket.hallticket===studentinput
+
+       })
+       const finalresult=document.getElementById("studenttable")
+       finalresult.innerHTML=" ";
+
+       if(found){
+        const row=document.createElement("tr")
+        row.innerHTML=`<td>${found.name}</td>
+         <td>${found.age}</td>
+         <td>${found.Maths}</td>
+         <td>${found.phy}</td>
+         <td>${found.che}</td>
+         <td>${found.total}</td>
+         <td>${found.avg}</td>
+         <td>${found.grade}</td>
+         <td>${found.passorfail}</td>`
+         finalresult.appendChild(row)
+       }
+       else{
+          finalresult.innerHTML=`Hallticket Not Found`
+       }
+   }
+   
+ 
+    </script>
+    
+</body>
+</html>

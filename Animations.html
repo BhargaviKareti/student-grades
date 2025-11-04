@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>title</title>
+</head>
+<style>
+.section{
+    align-items: center;
+    margin-left: 50vh;
+    margin-top: 50vh;
+}
+#btn{
+   height:50px;
+   width:50px;
+   background-color: aqua;
+   transition-duration: 1s;
+   transition-property: height;
+   transition-timing-function:ease-out;
+
+
+}
+#btn:hover{
+  height:200px;
+}
+
+  button{
+    background-color: crimson;
+    border:white;
+    border-radius: 1vh;
+    color:white;
+    padding: 5vh;
+    transition:transform ease 500ms;
+  }
+  button:hover{
+     transform:translateX(-10px);
+     background-color: deeppink;
+  }
+  .animate{
+    animation-duration: 3s;
+    animation-fill-mode: both;
+  }
+ .animate--slow{
+    animation-duration: 3s;
+    animation-direction: reverse;
+  }
+  @keyframes slideleft{
+    from{
+        transform:translateX(-300px)
+    }
+    to{
+       transform: translateX(0); 
+    }
+  }
+  .slideleft{
+      animation-name:slideleft;
+      animation-timing-function: ease;
+
+  }
+</style>
+<body class="section slideleft animate animate--slow">
+    <button>Click here</button>
+    <h1>Hello World</h1>
+    <button id="btn">button</button>
+    
+</body>
+</html>

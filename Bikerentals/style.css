@@ -1,0 +1,113 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body, html {
+  height: 100%;
+  font-family: Arial, sans-serif;
+} 
+
+.about {
+  background: url('./1.png');
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  height: 140vh;
+  justify-content: flex-start;
+  padding:300px 60px;
+  color: rgb(248, 239, 239);
+  
+}
+#About {
+  max-width: 600px;
+  background: rgba(0, 0, 0, 0.4); 
+  padding: 40px;
+  border-radius: 10px;
+}
+
+
+#About h1 {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+#About p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.image{
+    background-image:url("./2.png");
+    background-position: right;
+    background-repeat: no-repeat;
+    margin-right: 20vh;
+}
+#why{
+    padding:100px 60px;
+}
+#why h1 {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+#why p {
+  font-size: 20px;
+  line-height: 1.6;
+}
+#bikes{
+    margin-left: 5vh;
+    
+}
+#Available{
+    margin-top: 2vh;
+    display: flex;
+    justify-content: space-between;
+
+}
+#para{
+    display: flex;
+    justify-content: space-around;
+    font-weight: bold;
+}
+#work{
+    margin-top: 3vh;
+    padding: 100px 60px;
+    line-height: 2; 
+    background-image:url("./3.jpg");
+    background-position: right;
+    background-size: 100vh;
+    background-repeat: no-repeat;
+    margin-right: 20vh;
+}
+#customer{
+    padding:50px 60px;
+    margin-top: 10vh;
+}
+#customer p{
+    display: flex;
+    float: left;
+    padding:60px 30px;
+    border-radius:1vh;
+    width: 400px;
+    background: rgb(0, 0, 0, 0.2);
+    margin-left: 4vh;
+  
+    
+}
+#b2{
+    padding: 100px 20px;
+}
+
+#button1{
+    margin-top: 20vh;
+    padding:4vh;
+    align-items: center;
+    margin-left:100vh;
+    justify-content: center;
+    border-radius: 1vh;
+    background-color: red;
+    color: white;
+    cursor: pointer;
+}

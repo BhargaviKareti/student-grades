@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        class Animal { 
+            constructor(name,breed) 
+            { this.name = name;
+                this.breed=breed
+            } 
+        } 
+        class Dog extends Animal
+       { 
+        constructor(name, breed) { 
+         super(name); // MUST be called before using 'this'
+         this.breed = breed; 
+        }
+       } 
+       const d = new Dog("Buddy", "Labrador");
+       console.log(d.name, d.breed);
+       class Animals { 
+        speak() 
+        { 
+            console.log("Animal makes a sound"); 
+        } 
+       } 
+    class Dogs extends Animals { 
+        speaks() { 
+            super.speak(); // Calls the parent's speak() method
+            console.log("Dog barks"); 
+        } 
+    } 
+    const D= new Dogs(); 
+    D.speaks();
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Arithmetic</title>
+    <style>
+    #opp{
+        display:block;
+        margin-top:20vh;
+        margin-left:80vh;
+        box-sizing: content-box;
+        background-color:bisque;
+        height: 40vh;
+        width:50vh;
+        text-align: center;
+        box-shadow:2vh ;
+        border-radius:1vh;
+    }
+    #first,#second{
+        background-color: rgba(212, 228, 228, 0.861);
+        margin-top: 2vh;
+        width: 90%;
+        padding:5px;
+    }
+    #add,#sub,#mul,#div,#mod,#Exp{
+        margin-top: 2vh;
+        background-color: rgb(239, 19, 19);
+        color: white;
+        width:15%;
+        padding: 1vh;
+        text-decoration: white;
+        font-size: 3vh;
+        border-radius: 1vh;
+        margin-top: 3vh;
+    }
+    .sec{
+        background-color:rgb(247, 244, 231);
+    }
+   
+    #result{
+        font-size: 3vh;
+        font-weight: bold;
+        margin-top: 4vh;
+    }
+
+</style>
+</head>
+
+
+<body class="sec">
+    <div id="opp">
+    <input type="number" placeholder="Enter First number" id=first ><br>
+    <input type="number" placeholder="Enter second number" id=second ><br>
+    <button id="add" onclick="Add()">+</button>
+    <button id="sub" onclick="Sub()">-</button>
+    <button id="mul" onclick="Mul()">*</button>
+    <button id="div" onclick="Div()">/</button>
+    <button id="mod" onclick="Mod()">%</button>
+    <button id="Exp" onclick="exp()">exp</button>
+
+    <p id="result">result:</p>
+    </div>
+
+    <script>
+        function Add(){
+            let x=document.getElementById("first").value
+            let y=document.getElementById("second").value
+            let z= Number(x)+Number(y)
+            document.getElementById("result").innerHTML="result:"+z
+           
+        }
+        function Sub(){
+            let x=document.getElementById("first").value
+            let y=document.getElementById("second").value
+            let z= Number(x) - Number(y)
+            document.getElementById("result").innerHTML="result:"+z
+           
+        }
+        function Mul(){
+            let x=document.getElementById("first").value
+            let y=document.getElementById("second").value
+            let z= Number(x) * Number(y)
+            document.getElementById("result").innerHTML="result:"+z
+           
+        }
+        function Div(){
+            let x=document.getElementById("first").value
+            let y=document.getElementById("second").value
+            let z= Number(x) / Number(y)
+            document.getElementById("result").innerHTML="result:"+z
+           
+        }
+        function Mod(){
+            let x=document.getElementById("first").value
+            let y=document.getElementById("second").value
+            let z= Number(x) % Number(y)
+            document.getElementById("result").innerHTML="result:"+z
+           
+        }
+        function exp(){
+            let x=document.getElementById("first").value
+            let y=document.getElementById("second").value
+            let z= Number(x) ** Number(y)
+            document.getElementById("result").innerHTML="result:"+z
+           
+        }
+
+
+
+
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>title</title>
+</head>
+<body>
+    <button onclick="fun()">click here</button>
+    <p id="p">Output:</p>
+    <script>
+    function fun(){
+        let day=prompt("enter a value")
+        a = parseFloat(day)
+        switch(a)
+        {
+          case 1:document.writeln("monday");
+          break;
+          case 2:document.writeln("Tuesday");
+          break;
+          case 3:document.writeln("Wednesday");
+          break;
+          case 4:document.writeln("Thursday");
+          break;
+          case 5:document.writeln("Friday");
+          break;
+          case 6:document.writeln("Saturday");
+          break;
+        }
+        document.getElementById("p").innerText=a
+
+    }
+    </script>
+    
+</body>
+</html>

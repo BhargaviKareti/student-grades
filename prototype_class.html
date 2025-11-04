@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OOPS</title>
+  </head>
+  <body>
+    <script>
+      //prototype based........................
+
+      function Students(name, rollno) {
+        this.names = name;
+        this.roolno = rollno;
+      }
+      Students.prototype.student = function () {
+        document.writeln(
+          `hii this is ${this.names} and my rollno is ${this.roolno}<br>`
+        );
+      };
+      const s1 = new Students("bhargavi", 593);
+      s1.student();
+
+      //class based....................................
+
+      class Student {
+        constructor(name, id) {
+          this.name = name;
+          this.id = id;
+        }
+        student() {
+          document.writeln(
+            `hii this is ${this.name} and my rollno is ${this.id}<br>`
+          );
+        }
+      }
+      const s2 = new Student("divya", 1);
+      s2.student();
+      //class based example.............................................
+
+      class Vehicles {
+        constructor(names) {
+          this.name = names;
+        }
+        vehicle() {
+          document.writeln(`${this.name}<br>`);
+        }
+      }
+      const v1 = new Vehicles("bikes");
+      v1.vehicle();
+
+      //prototype...............................................
+
+      function Person(name, age) {
+        this.namee = name;
+        this.age = age;
+      }
+      Person.prototype.per = function () {
+        document.writeln(`${this.namee},${this.age}<br>`);
+      };
+      const p1 = new Person("sreya", 23);
+      p1.per();
+
+      //class........................................................
+
+      class Class {
+        constructor(idd) {
+          this.idd = idd;
+        }
+        func() {
+          document.writeln(`${this.idd}<br>`);
+        }
+      }
+      const c1 = new Class(593);
+      c1.func();
+    </script>
+  </body>
+</html>

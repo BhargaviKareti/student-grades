@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            
+        }
+        div{
+            display:flex;
+            flex-wrap: wrap;
+            gap:10px;
+        }
+        label{
+            font-weight: bold;
+        }
+        button{
+            margin:20px ;
+            color:white;
+            border-radius: 2vh;
+            padding: 10px;
+            background-color: rgb(65, 168, 36);
+        }
+        button:hover{
+            background-color: rgb(115, 221, 10);
+        }
+
+        table,tr,td,th{
+          border: 2px black solid;
+          padding: 10px;
+          border-collapse: collapse;
+          text-align: center;
+        }
+        th{
+            background-color: rgb(233, 19, 19);
+            color:white;
+        }
+        td{
+            background-color: burlywood;
+            
+        }
+        @media(max-width:600px){
+         div{
+            display: flex;
+            flex-direction: column;
+         }
+         table,tr,th,td{
+            width:max-content;
+            padding:0
+            
+         }
+        }
+    </style>
+</head>
+<body>
+    <h1>Student Grades</h1>
+<div>
+    <label>Student Name</label>
+    <input type="text" placeholder="enter student name" id="name">
+    <label>Age</label>
+    <input type="text" placeholder="enter age" id="age">
+    <label>Maths</label>
+    <input type="number" placeholder="enter marks" id="maths">
+    <label>Physics</label>
+    <input type="number" placeholder="enter marks" id="phy">
+    <label>Chemistry</label>
+    <input type="number" placeholder="enter marks" id="che">
+</div>
+   <button id="res" onclick="res()">Get Result</button>
+    <!-- <label>Hallticket</label>
+    <input type="number" placeholder="enter hallticket no" id="hallticket">
+
+   
+
+    <button id="result" onclick="result()">Result</button> -->
+
+    
+  
+    <table>
+        <thead>
+       <tr>
+        <th>Student name</th>
+        <th>age</th>
+        <th>Maths</th>
+        <th>Physics</th>
+        <th>Chemistry</th>
+        <th>Total</th>
+        <th>Average</th>
+        <th>Grade</th>
+       </tr>
+        </thead>
+        <tbody id="studenttable">
+
+        </tbody>
+ </table>
+ <script>
+    class Person{
+    constructor(name,age){
+        this.name=name
+        this.age=age
+ }
+}
+ class Students extends Person{
+      constructor(name,age,marks){
+        super(name,age)
+        this.marks=marks
+}
+ 
+    totalmarks(){
+        let total=0;
+        for(let m of this.marks){
+          total=total + m
+        }
+        
+        return total;
+    }
+    avg(){
+       return this.totalmarks()/this.marks.length;
+    }
+    grades(){
+        let avg=this.avg();
+        if(avg >= 90){
+            return "A"
+        }
+        else if(avg >= 80){
+            return "B"
+        }
+        else if(avg >= 70){
+            return "C"
+        }
+        else if(avg >= 60){
+            return "D"
+        }
+        else if(avg >= 50){
+            return "E"
+        }
+        else{
+            return "F"
+        }
+    }
+}
+
+
+let students=[new Students("Divya",22,[90,92,88]),
+              new Students("Jhansi",23,[82,91,88])
+]
+function addstudentdata(...newstudents){
+    students=[...students,...newstudents]
+    displaystudents();
+
+}
+function res(){
+  const name = document.getElementById("name").value.trim();
+  const age=parseFloat(document.getElementById("age").value);
+  const maths = parseFloat(document.getElementById("maths").value);
+  const phy = parseFloat(document.getElementById("phy").value);
+  const che= parseFloat(document.getElementById("che").value);
+  if (!name || age<=0 || age>100 || isNaN(maths) || maths <= 0 || maths>100 || isNaN(phy) || phy <= 0 || phy>100 || isNaN(che) || che <= 0 ||che>100) {
+    alert("Please enter a valid name or marks");
+    return;
+  }
+  const marks=[maths,phy,che]
+  const std=new Students(name,age,marks)
+  addstudentdata(std)
+  document.getElementById("name").value = "";
+  document.getElementById("age").value = "";
+  document.getElementById("maths").value = "";
+  document.getElementById("phy").value = "";
+  document.getElementById("che").value = "";
+   
+}
+function displaystudents(){
+  const table = document.getElementById("studenttable");
+  table.innerHTML = "";
+  for (let s of students) {
+    table.innerHTML =
+      table.innerHTML +
+`<tr>
+    <td>${s.name}</td>
+    <td>${s.age}</td>
+    <td>${s.marks[0]}</td>
+    <td>${s.marks[1]}</td>
+    <td>${s.marks[2]}</td>
+    <td>${s.totalmarks()}</td>
+    <td>${s.avg()}</td>
+    <td>${s.grades()}</td>
+</tr>`;
+  }
+
+}
+document.addEventListener("DOMContentLoaded", displaystudents);
+
+ </script>
+    
+</body>
+</html>

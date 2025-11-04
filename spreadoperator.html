@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //copying
+        let a=["a","b","c","d"]
+        let b=[...a]
+        document.writeln(b+"<hr>")
+
+        //merging
+        let names1=["divya","likhitha"]
+        let names2=["bhargavi","jhansi"]
+        let names=[...names1,...names2]
+        document.writeln(names+"<hr>")
+
+         //passing an element to function
+         function fun(a,b,c){
+            return a*b*c;
+         }
+         const num=[1,2,3];
+         document.writeln(fun(...num))
+    </script>
+    
+</body>
+</html>

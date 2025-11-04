@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loops</title>
+</head>
+<body>
+    <button onclick="ab()">Forloop</button>
+    <button onclick="abc()">While</button>
+    <script>
+        function ab(){
+        let a=prompt("enter a number")
+        let b=parseFloat(a)
+        for(let i=0;i<=100;i++){
+            b=b+i;
+            document.writeln(b)
+        }
+    }
+    function abc(){
+        let att=0;
+        let password=1234;
+        let user=prompt("enter password")
+        let userr=parseFloat(user)
+        while(userr!== password && att < 3){
+            att++;
+            user=prompt("wrong password..try again")
+
+        }
+        if(userr===password){
+            alert("login successfully")
+        }
+        else{
+            alert("Try again after 24 hours")
+        }
+    }
+
+    </script>
+    
+</body>
+</html>

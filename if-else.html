@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Age</title>
+    <style>
+        body{
+            background-color:rgb(191, 229, 232);
+        }
+        div{
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            border-radius: 2vh;
+            background-color:white;
+            width:300px;
+            height:300px;
+            margin:10vh 0 0 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+        input{
+            padding: 2vh;
+            width:70%;
+            border-radius: 1vh;
+        }
+        button{
+            padding:2vh;
+            border-radius:1vh;
+            color:white;
+            background-color: rgb(27, 128, 146);
+        }
+        button:hover{
+            background-color: rgb(240, 158, 58);
+        }
+
+    </style>
+</head> 
+
+<body>
+    <div>
+     <input type="number" placeholder="enter your age" id="id"><br>
+     <button onclick="fun()">Click here</button>
+     <p id="output">Output:</p>
+    </div>
+    <script>
+      function fun(){
+        let a=document.getElementById("id").value
+        if(a<0 || a>100){
+            document.getElementById("output").innerText="please enter the correct age"
+        }
+        
+        else if(a<12){
+            document.getElementById("output").innerText="He/She is a child"
+        }
+        else if(a<20){
+            document.getElementById("output").innerText="He/She is a Teenager"
+        }
+        else if(a<40){
+            document.getElementById("output").innerText="He/She is an Young Adult"
+        }
+        else if(a<60){
+            document.getElementById("output").innerText="He/She is a Middle Adult"
+        }
+        else{
+             document.getElementById("output").innerText="He/She is an Older Adult"
+        }
+      }
+
+    </script>
+    
+</body>
+</html>

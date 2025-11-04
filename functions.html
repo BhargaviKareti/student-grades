@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+     function fun(){
+            document.writeln("this a traditional function")
+        }
+        fun()
+        let a=function(){
+            document.writeln("this function is assigned to a vareiable")
+        }
+        a()
+        fun1=()=>{
+            document.writeln("this is an arrow function")
+        }
+        fun1();
+       (function(){
+        document.writeln("immediately invoked function")
+
+      })();
+       function fun2(a,b){
+        return a+b;
+     }
+    console.log(fun2(2,3))
+    function fun3(){
+        document.writeln("hello")
+    }
+    let b=function(){
+        document.writeln("helloo")
+    }
+    let c=()=>{
+        document.writeln("helloo")
+    }
+    (function fun(){
+        document.writeln("helloo")
+    })();
+    c();
+    b();
+    fun3();
+
+    </script>
+    
+</body>
+</html>

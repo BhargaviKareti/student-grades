@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //single and hierarchal Inheritance
+        class Animal{
+            constructor(name){
+            this.name=name
+            }
+            watch(){
+                console.log(`${this.name} is watching`)
+            }
+        }
+
+        class Dog extends Animal{
+        bark(){
+            console.log(`${this.name} is barking` )
+        }
+        }
+        class Cat extends Animal{
+            meow(){
+                console.log(`${this.name} meow meow`)
+            }
+        }
+        
+        const d=new Dog("Brownie")
+        d.bark()
+       d.watch()
+        //const a=new Animal("Animal")
+        //a.watch()
+        const c=new Cat("meow")
+        c.meow()
+        c.watch()
+    </script>
+    <script>
+        class Icecream{
+            constructor(name){
+                this.name=name
+            }
+            flavour(){
+                console.log(`Flavour of icecream is ${this.name}`)
+            }
+        }
+        class Vannila extends Icecream{
+          
+        }
+        const v=new Vannila("Vannila")
+        v.flavour()
+        class chocolate extends Icecream{
+          
+        }
+        const choco=new chocolate("Chocolate")
+        choco.flavour()
+    
+    //<!-- ................................Multilevel Inheritance............................................................. -->
+    class Grand{
+        constructor(name){
+            this.name=name
+        }
+        fy(){
+            console.log(`${this.name}`)
+        }
+    }
+    class Mother extends Grand{
+        constructor(name,age){
+           
+            super(name)
+            this.age=age
+            
+          
+        }
+        fam(){
+            console.log(`${this.name},${this.age}`)
+        } 
+    }
+    class Daughter extends Mother{
+        constructor(name,age,number){
+        super(name,age)
+        this.num=number
+        super.fam()
+        super.fy()
+        
+     }
+      family(){
+            console.log(`${this.name},${this.age},${this.num}`)
+        }
+    }
+    const f=new Daughter("bhargavi",22,593)
+    f.family()
+   // const dof=new Daughter("bhargavi",22)
+    //dof.fam()
+
+   </script> 
+</body>
+</html>

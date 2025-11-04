@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Temperature</title>
+</head>
+<style>
+    .div{
+        display:block;
+        height:300px;
+        width:300px;
+        box-sizing: border-box;
+        background-color: aqua;
+        align-items: center;
+        margin:auto;
+    }
+    input{
+        margin:8vh 0 3vh 8vh;
+        padding:1vh;
+        border-radius: 1vh;
+        
+    }
+    button{
+        margin-left: 8vh;
+        border-radius: 1vh;
+
+    }
+    @media(max-width:768px){
+      .div{
+         
+      }
+    }
+  
+    
+</style>
+
+<body>
+    <div class="div">
+    <input type="number" id="deg"><br>
+    <button onclick="fun()" id="b1">cel -far</button>
+    <button onclick="fun1()" id="b2">far- cel</button>
+    <p id="temp"></p>
+    </div>
+    <script>
+        function fun(){
+            let a=document.getElementById("deg").value
+            let c=(a*9/5)+32
+            document.getElementById("temp").innerText=c
+
+        }
+        function fun1(){
+            let b=document.getElementById("deg").value
+            let d=(b-32)*5/9
+            document.getElementById("temp").innerText=d
+
+        }
+        
+
+
+    </script>
+    
+</body>
+</html>
+ 

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Simple Interest</title>
+    <style>
+        #div{
+            display:block;
+            margin-left:80vh;
+            box-sizing: content-box;
+            background-color: rgb(209, 251, 182);
+            height:90vh;
+            width:70vh;
+            text-align: center;
+            border-radius:1vh solid black;
+        }
+
+        #p,#t,#r{
+            width: 85%;
+            padding:10px;
+            margin-bottom: 2vh;
+        }
+        #per{
+            width: 90%;
+            padding:10px;
+            margin-bottom: 2vh;
+        }
+        #b1{
+             border-radius:1vh;
+             padding: 20px;
+             background-color: blueviolet;
+             color: white;
+             margin-top: 2vh;
+        }
+        h1,p{
+            display:flex;
+            margin-left:3vh;
+        
+        }
+        #res{
+            margin-left:25vh;
+            font-weight: bold;
+        }
+        label{
+            margin-right:50vh;
+        }
+       
+        
+    
+    </style>
+</head>
+
+<body>
+    <div id="div">
+    <h2>Simple Interest</h2>
+    <label><input type="radio">Simple Interest</label>
+    <p>Principal Amout(Rs.)</p>
+    <input type="number"placeholder=" enter principle" id=p oninput="fun()"/><br>
+    <p>Period Unit</p>
+    <select id="per" oninput="fun()">
+        <option>days</option>
+        <option>weeks</option>
+        <option>months</option>
+        <option>quarters</option>
+        <option>years</option>
+    </select>
+    <p id="p1">Period value</p>
+    <input type="number" placeholder=" enter Time period" id=t oninput="fun()"/><br>
+    <p>Annual rate</p>
+    <input type="number" placeholder=" enter Rate" id=r oninput="fun()"/><br>
+    <button onclick="fun()" id="b1">Result</button><br>
+    <p id="res">Simple Interest:</p>
+    </div>
+    <script>
+        function fun(){
+           let pi= document.getElementById("p").value
+           let tp=document.getElementById("t").value
+           let ri=document.getElementById("r").value
+           let interest=(pi * tp * ri)/100
+           document.getElementById("res").innerHTML="Simple Interest:"+interest
+        }
+    </script>
+      
+    
+</body>
+</html>

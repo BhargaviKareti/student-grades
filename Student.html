@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            
+        }
+        div{
+            display:flex;
+            flex-wrap: wrap;
+            gap:10px;
+        }
+        label{
+            font-weight: bold;
+        }
+        button{
+            margin:20px ;
+            color:white;
+            border-radius: 2vh;
+            padding: 10px;
+            background-color: rgb(65, 168, 36);
+        }
+        button:hover{
+            background-color: rgb(115, 221, 10);
+        }
+
+        table,tr,td,th{
+          border: 2px black solid;
+          padding: 10px;
+          border-collapse: collapse;
+          text-align: center;
+        }
+        th{
+            background-color: rgb(233, 19, 19);
+            color:white;
+        }
+        td{
+            background-color: burlywood;
+            
+        }
+        @media(max-width:600px){
+         div{
+            display: flex;
+            flex-direction: column;
+         }
+         table,tr,th,td{
+            width:max-content;
+            padding:0
+            
+         }
+        }
+    </style>
+</head>
+<body>
+    <h1>Student Grades</h1>
+<div>
+    <label>Student Name</label>
+    <input type="text" placeholder="enter student name" id="name">
+    <label>Age</label>
+    <input type="text" placeholder="enter age" id="age">
+    <label>Maths</label>
+    <input type="number" placeholder="enter marks" id="maths">
+    <label>Physics</label>
+    <input type="number" placeholder="enter marks" id="phy">
+    <label>Chemistry</label>
+    <input type="number" placeholder="enter marks" id="che">
+</div>
+   <button id="res" onclick="res()">Get Result</button>
+    <!-- <label>Hallticket</label>
+    <input type="number" placeholder="enter hallticket no" id="hallticket">
+
+   
+
+    <button id="result" onclick="result()">Result</button> -->
+
+    
+  
+    <table>
+        <thead>
+       <tr>
+        <th>Student name</th>
+        <th>age</th>
+        <th>Maths</th>
+        <th>Physics</th>
+        <th>Chemistry</th>
+        <th>Total</th>
+        <th>Average</th>
+        <th>Grade</th>
+       </tr>
+        </thead>
+        <tbody id="studenttable">
+
+        </tbody>
+ </table>
+ <script src="student.js"></script>
+    
+</body>
+</html>

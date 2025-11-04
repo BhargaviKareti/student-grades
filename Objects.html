@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Objects</title>
+</head>
+<body>
+    <h1 id="a">Welcome to insoftica..!!</h1>
+    <button onclick="alert('ok!!')">Click</button><br>
+    <p id="p1">helloo</p>
+    <p id="p1">helloo</p>
+    
+
+    <script>
+        window.alert("Hiii...")
+        window.setTimeout( "alert('hii')" ,10000)
+        console.log("Current URL: " + window.location.href);
+        console.log("Width: " + window.innerWidth)
+
+        document.getElementById("a").innerText="Thank you for visiting the page"
+        document.writeln("Visit us again!!")
+        document.writeln("visit us again!! <br>")
+        document.write("Visit us again!!")
+        document.write("visit us again!!")
+
+        let d=document.createElement("p")
+        d.innerHTML="egregreergr"
+        document.body.appendChild(d)
+
+        let a=document.querySelectorAll("#p1")
+        a.forEach(function(p){
+            p.style.color="red"
+        })
+
+        
+        const student={name:'bhargavi',qualification:'BTech'}   
+        console.table(student)
+        console.log(student)
+        console.warn("warning")
+        console.error("error msg")
+    
+    
+       
+    </script>
+    
+</body>
+</html>

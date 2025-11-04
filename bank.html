@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Account Table</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      padding: 30px;
+    }
+    .container {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 600px;
+      width: 100%;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    input {
+      padding: 8px;
+      margin: 5px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      width: 100%;
+    }
+    button {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 5px;
+      width: 100%;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background-color: #3498db;
+      color: white;
+    }
+    tr{
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Bank Account</h1>
+    <p><strong>Account Name:</strong> <span id="Accountname"></span></p>
+    <p><strong>Balance:</strong> ₹<span id="balance"></span></p>
+
+    <input type="text" placeholder="Enter amounts" id="depositamounts">
+    <button onclick="deposit()">Deposit</button>
+    <input type="number" placeholder="Enter amount" id="withdrawamount">
+    <button onclick="withdraw()">Withdraw</button>
+
+    <table>
+      <thead>
+        <tr>
+          
+          <th>Deposit</th>
+          <th>Withdraw</th>
+          <th>Balance</th>
+        </tr>
+      </thead>
+      <tbody id="transactions"></tbody>
+    </table>
+  </div>
+
+  <script>
+    class BankAccount {
+      constructor(Accountname, balance = 0) {
+        this.Accountname = Accountname;
+        this.balance = balance;
+        this.history = [];
+      }
+
+      deposit(...amounts) {
+        for (let amount of amounts) {
+          this.balance =this.balance + amount;
+          this.history.push({ deposit: amount, withdraw: "",balance: this.balance });
+        }
+        this.updatetable();
+      }
+
+      withdraw(amount) {
+        if (this.balance >= amount) {
+          this.balance =this.balance - amount;
+          this.history.push({ deposit: "", withdraw: amount, balance: this.balance });
+        } else {
+          alert("Insufficient Balance!");
+        }
+        this.updatetable();
+      }
+      updatetable() {
+        document.getElementById("balance").textContent = this.balance;
+        let tbody = document.getElementById("transactions");
+        tbody.innerHTML = "";
+        this.history.forEach(tr => {
+          let row = document.createElement("tr");
+          row.innerHTML = `
+           
+            <td>${tr.deposit !== "" ? "₹" + tr.deposit : ""}</td>
+            <td>${tr.withdraw !== "" ? "₹" + tr.withdraw : ""}</td>
+            <td>₹${tr.balance}</td>
+          `;
+          tbody.appendChild(row);
+        });
+      }
+    }
+
+  
+    let myAccount = new BankAccount("Bhargavi", 1000);
+    document.getElementById("Accountname").textContent = myAccount.Accountname;
+    document.getElementById("balance").textContent = myAccount.balance;
+
+  
+ 
+function deposit() {
+  let input =document.getElementById("depositamounts").value;
+  if (input.trim() !== "") {
+    
+    let amounts =input.split(",").map(Number);
+    myAccount.deposit(...amounts);
+    document.getElementById("depositamounts").value = "";
+  }
+}
+
+function withdraw() {
+  let amount = parseInt(document.getElementById("withdrawamount").value);
+  if (amount > 0) {
+    myAccount.withdraw(amount);
+    document.getElementById("withdrawamount").value = "";
+  }
+}
+
+  </script>
+</body>
+</html>

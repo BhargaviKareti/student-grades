@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Conditions</title>
+    <style>
+        #num,#num1,#num2,#num3{
+            margin-bottom: 2vh;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="div">
+    <h1> Positive or negative</h1>
+    <input type="number" placeholder="enter number" id="num"/><br>
+    <button onclick="abc()">Check</button>
+    <p id="res"> result:</p>
+    <h1>Login or Logout</h1>
+    <input type="number" placeholder="enter number" id="num1"/><br>
+    <button onclick="log()">Verify</button>
+    <p id="res1"> result:</p>
+    <h1>Subcribed or not?</h1>
+    <input type="number" placeholder="enter number" id="num2"/><br>
+    <button onclick="subscribe()">Check</button>
+    <p id="res2"> result:</p>
+    <h1>Even or Odd</h1>
+    <input type="number" placeholder="enter number" id="num3"/><br>
+    <button onclick="num()">Check</button>
+    <p id="res3"> result:</p>
+    </div>
+
+    
+</body>
+<script>
+        function abc()
+        {
+        let x= document.getElementById("num").value
+        let result= (x>=0)?"positive":"negative"
+        document.getElementById("res").innerText=result;
+        }
+        function log()
+        {
+            let x=document.getElementById("num1").value
+            let result= (x>=0)?"login" : "logout"
+            document.getElementById("res1").innerText="result :"+ result;
+
+        }
+         function subscribe()
+         {
+            let x=document.getElementById("num2").value
+            let result= (x<0) ?"subscribe" : "subscribed"
+            document.getElementById("res2").innerText="result :"+ result;
+
+        }
+        function num(){
+            let x=document.getElementById("num3").value
+            let result= x%2===0 ?"even" :"odd"
+            document.getElementById("res3").innerText="result:"+result;
+        }
+</script>
+</html>
+ 

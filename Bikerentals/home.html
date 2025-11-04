@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="stylesheet" href="style.css"/>   
+<head>
+    <meta charset="UTF-8" />
+
+    <title>Home</title>
+     <style>
+    .header{
+        background-color: rgb(237, 146, 9);
+        padding:20px 60px;
+        display: flex;
+        justify-content:flex-end;
+        margin:0;
+        
+
+    }
+    a{
+        text-decoration: none;
+        margin-left: 2vh;
+        font-weight: bold;
+    }
+    #b1{
+        margin-left: 2vh;
+        border-radius:20cm;
+    
+    }
+    @media(max-width:600px){
+      .header{
+          font-size: 8px;
+    
+      }
+
+      .about{
+        background-size:600px 600px;
+        padding: 2px 60px;
+        
+      }
+      #About{
+        margin-bottom: 80vh;
+      }
+      #About h1{
+          font-size: 20px;
+      }
+      #About p{
+          font-size: 10px;
+      }
+      .image{
+        background-position: right;
+        background-size:200px;
+        margin-right:0vh;
+  
+      }
+      #why h1{
+        margin-top: 0vh;
+        font-size: 20px;
+        
+      }
+      #why p{
+        font-size:12px;
+        max-width:250px;
+        border-radius: 2cm solid rgb(0, 0, 0,0.4);
+        padding:5px;
+      }
+      img{
+        height:200px;
+        width:150px;
+      }
+      #work h1{
+        font-size: 16px;
+      }
+      #work p{
+        font-size:12px;
+        max-width:300px;
+      }
+      #work{
+        background-size: 200px;
+        margin-right: 0vh;
+
+      }
+      #button1{
+        align-items: center;
+        margin-left:30vh;
+      }
+      #customer h1{
+        font-size:15.5px;
+      }
+      #customer p{
+        margin-left:1vh;
+        margin-top: 2vh;
+      }
+
+       
+    }
+    
+    
+    
+    </style>
+</head>
+
+
+<body>
+    <section>
+    <div class="header">
+        <a href="#About" >About</a>
+        <a href="#why">Why Choose Us</a>
+        <a href="#bikes">Available Bikes</a>
+        <a href="#work">How it Works</a>
+        <a href="#customer">Customer Testimonals</a>
+    </div>
+ 
+    </section> 
+    <div class="about">
+    <div id="About">
+      <h1>ABOUT INSOFTICA RENTALS</h1>
+      <p>
+        Insoftica Bike Rentals is your go-to service for convenient and affordable rides in Ongole and Nellore. We aim to make commuting and travel cost-effective with our wide selection of verified bikes and user-friendly service. The platform offers unlimited kilometer rides starting at just Rs.200, along with added benefits like free helmets and cashback for first-time users. Our streamlined booking process ensures a hassle-free experience.
+      </p>
+    </div>
+  </div>
+
+  <div class="image" >
+  <div id="why">
+    <h1>
+        Why Choose Us?
+    </h1>
+    <p>
+    Unlimited Kilometers: We believe in giving you freedom—ride as far as you like without worrying about distance limits.<br>
+    Flexible Rental Plans: Choose hourly, daily, weekly, or even monthly plans that suit your needs and schedule.<br>
+    Verified & Well-Maintained Bikes: All our bikes go through regular servicing and quality checks to ensure your safety.<br>
+    Free Helmet with Every Ride: Safety is a priority. Get a complimentary helmet with each booking.<br>
+    Quick Support: Our team is always ready to assist you with bookings, cancellations, or roadside help.<br>
+    Affordable & Transparent Pricing: What you see is what you pay—no hidden charges.
+    </p>
+  </div>
+  </div>
+  
+    <div id="bikes"><h1>Available Bikes</h1>
+    <div id="Available">
+    <img src="./Splender.png" alt="splender" height="400px" width="450px"/>
+    <img src="./pleasure.png" alt="pleasure" height="400px" width="450px"/>
+    <img src="./HF100.png" alt="hf100" height="400px" width="450px"/>
+    
+  </div>
+  <div id="para">
+        <p>price:2000</p>
+        <p>price:1000</p>
+        <p>price:1500</p>
+    </div>
+  </div>
+  <div id="work">
+    <h1>HERE WE GO EASY STEPS TO BOOK A BIKE</h1>
+    <P><strong>STEP1: Choose Your Bike</strong></P>
+    <p>Browse our catalog and pick a bike that fits your needs, location, and budget.</p>
+    <br>
+    <p><strong> STEP2: Book Bike</strong></p>
+    <p>Select your rental period, location, and confirm your booking in just a few clicks.</p>
+    <br>
+    <p><strong>STEP3: Submit Documents</strong></p>
+    <p>Upload your Driving License & ID proof securely for quick verification.</p>
+    <br>
+    <p><strong>STEP4: Pickup & Ride</strong></p>
+    <p>Visit the pickup point (or choose delivery if available), grab your helmet, and start riding!</p>
+    <br>
+
+</p>
+  </div>
+  <div id="customer">
+    <h1>Highlight reviews from the customers to build trust</h1><br>
+    <p>“The service was smooth, and the bike was in excellent condition. Got my helmet free too!”
+       – Nikhil R., Ongole </p>
+    <p>“Perfect for students and budget-friendly. Highly recommended!”
+       – Sushmita A., Nellore</p>
+    <p>“Quick support and very professional staff. I rented a scooter for my 3-day trip and had zero issues.”
+       – Arun K., Hyderabad (Visitor)</p>
+
+  </div>
+  <div id="b2">
+  <button onclick="booknow()"  id="button1">Book Now</button>
+  </div>
+</body>
+</html>

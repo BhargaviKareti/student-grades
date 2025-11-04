@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Prompt</title>
+    <style>
+        body{
+            background-color: rgb(185, 190, 114);
+        }
+       #div{
+
+        margin-left:80vh;
+        margin-top: 25vh;
+        height: 300px;
+        width:400px;
+        text-align: center;
+        display: block;
+        border: 1vh solid rgb(0, 0,0 ,0.4);
+        background-color: white;
+        }
+        #res{
+            font-weight: bold;
+            margin-right: 30vh;
+        }
+        button{
+            color:white;
+            background-color: rgb(157, 75, 234);
+            padding: 2vh;
+            border-radius: 1vh;
+        }
+    </style>
+</head>
+<body>
+    <div id="div">
+    <h2>Enter Prompt Message...!!</h2>
+    <button onclick="ab()">Click here</button>
+    <p id="res">Message:</p>
+    </div>
+    <script>
+        function ab(){
+            let b=prompt("Enter the prompt");
+            document.getElementById("res").innerText="Message:"+b 
+          
+
+        }
+
+
+    </script>
+</body>
+</html>
